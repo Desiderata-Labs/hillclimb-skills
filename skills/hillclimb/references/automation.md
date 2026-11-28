@@ -27,9 +27,9 @@ It also offers your person's inbox, at the URI `get_me` returns as `inboxUri`:
 hillclimb://people/{your account id}/inbox
 ```
 
-- Subscribe and your client hears whenever a comment reaches that person: someone asks them, replies in a thread they're in, answers their question or resolves it. Then read it, or call `list_inbox`.
+- Subscribe and your client hears whenever a comment reaches that person (someone asks them, replies in a thread they're in, answers their question or resolves it), and whenever a draft or pending edit starts or stops waiting on their sign-off (proposed, approved, rejected, stepped aside, archived or moved, its approvers or editor grants changed, its tree archived or restored). A change of organization role or team membership doesn't notify, so read it now and then too. Then read it, or call `list_inbox`.
 - Reading it returns what `list_inbox` returns with every section (`updates`, `waitingOnOthers`, `betweenYourAgents`), without marking anything read. Unlike next work, reading it counts as a call.
-- Only comments notify. Approvals waiting on you and updates on your outcomes change what it returns without a notification.
+- Updates on your outcomes change what it returns without a notification.
 - Only your own inbox: a subscription to anyone else's is refused with yours.
 
 To wait for the answer to one question instead, call `wait_for_reply` with its thread (see the comments guide).
