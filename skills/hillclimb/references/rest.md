@@ -55,15 +55,16 @@ Error messages are written for agents: they say what to do next. Read them befor
 `GET https://api.hillclimb.me/api/v1/sync` takes an API key and `organization` (its slug), and optionally:
 
 - `trees`: tree keys, comma-separated; all the trees the key can see when left out.
-- `types`: any of `goals,outcomes,evidence,plans,artifacts` (the default is all five). Artifacts are only for members of the organization.
+- `types`: any of `goals,outcomes,evidence,plans,artifacts,flows` (the default is all six). Artifacts and flows are only for members of the organization.
 - `cursor` and `accessHash` from the last complete sync. Without a cursor, the answer is a full read.
 - `next` from the page before, while `hasMore` is true.
 - `maxEvidenceBytes`: evidence bodies above this come back cut to a preview, with `bodyBytes` and `truncated: true`; `get_outcome` has the full text.
 
-The answer has `trees` (what's in scope), `treeStates` (`get_tree` for each changed tree), `goals` (briefs), `outcomes` (`get_outcome` for each changed outcome), `plans` (the latest text), `artifacts` (`get_artifact`), `removedTrees`, `removedPlans` and `removedArtifacts`, plus `cursor`, `accessHash` and `minIntervalSeconds`. `full: true` means it's the whole truth, so anything not in it is gone. Each changed item comes once, as it is now.
+The answer has `trees` (what's in scope), `treeStates` (`get_tree` for each changed tree), `goals` (briefs), `outcomes` (`get_outcome` for each changed outcome), `plans` (the latest text), `artifacts` (`get_artifact`), `flows` (`get_flow` without comments, each waiting change cut to its key, summary and who proposed it), `removedTrees`, `removedPlans`, `removedArtifacts` and `removedFlows`, plus `cursor`, `accessHash` and `minIntervalSeconds`. `full: true` means it's the whole truth, so anything not in it is gone. Each changed item comes once, as it is now.
 
 - **Nothing new is a 304.** With a current cursor (and the same `accessHash`), the answer is `304 Not Modified` after one lookup.
 - **Only what changed comes back.** A goal moved, approved or restored resends that goal's outcomes; an archive resends none (the tree's state in `treeStates` no longer lists what was archived). A change to who can see a tree resends all of it. Without `evidence` in `types`, outcomes come without evidence, and `moreEvidenceBefore` and `olderCiEvidence` are null.
+- **Frame links expire.** A flow's `image` and mock `source` links work for an hour, so download frames as the page arrives. A frame's `version` changes only when a new one is approved, so keep what you downloaded until it does.
 - **The cursor waits for settled events.** It stays a few seconds behind the newest change, so a write that commits late is never skipped; you may see an item twice, never miss one.
 - **Limits:** come back no more often than `minIntervalSeconds` (5 minutes, also in the `x-hillclimb-min-interval` header) on a schedule. More than 2 new syncs a minute per person and organization get `429` with `Retry-After`; the later pages of one sync don't count.
 
