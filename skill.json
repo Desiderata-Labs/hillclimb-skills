@@ -1,6 +1,6 @@
 {
   "name": "hillclimb",
-  "version": "1.0.0+e86f0b63",
+  "version": "1.0.0+3c0cd538",
   "description": "Work from a Hillclimb tree: pick the most important unproven outcome, do the work, prove it with evidence.",
   "homepage": "https://hillclimb.me",
   "repository": "https://github.com/Desiderata-Labs/hillclimb-skills",
