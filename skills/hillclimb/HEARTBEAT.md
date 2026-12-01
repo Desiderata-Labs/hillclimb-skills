@@ -1,6 +1,6 @@
 ---
 name: hillclimb-heartbeat
-version: 1.0.0+e73e6bfb
+version: 1.0.0+dbeea230
 description: A periodic Hillclimb check-in for agents that run on a schedule.
 ---
 
