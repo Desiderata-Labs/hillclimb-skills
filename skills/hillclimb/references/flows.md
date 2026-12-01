@@ -140,13 +140,27 @@ Here the "Welcome" screen (4ekypn5y) gets a branch to a new network screen for M
 - **Reuse, don't copy.** Each mock has a `fingerprint` (identical files give the same one) and a `mock` id in `get_flow`. Pass `mock` to show the same mock on another step with no upload. A `mock` from another flow of the organization works too: Hillclimb copies it for this flow (rebuilding old flows as one branching flow needs no uploads). When a new screen has the same content as one already in the flow, the result has a `warning` naming it: branch to that screen instead.
 - **Rebuilding copies as one flow.** Read each old flow, group their screens by `fingerprint` (the same fingerprint is the same screen; a few differences make a state), lay out the screens and branches, and save each old flow as a named path. The old flows keep working, with their comments and approvals, until a person archives them.
 - A straight flow becomes a branching one on its first `edit_flow_tree` call: its order becomes branches and a path named after it, so it plays as before. After that, `edit_flow` changes its title, folder and kits but not `steps` (the whole flow as one list would drop its branches): "edit_screen" renames a screen or state and changes its links or notes in place, keeping its frames and comments, and a screen's new name reaches its states that share it.
-- Changes to screens work as before: `propose_flow_change` on a screen or state, and accepting it changes it on every path. A screen whose change is sent back stays where its branches put it, waiting for a frame. Your new screens wait for a person, like a new step. Laying out branches and paths takes an editor. Removing a screen that has someone else's change waiting is refused until a person sends that change back, so the proposer hears why; a call that would leave screens with no branch at all is refused too.
+- Changes to screens work as before: `propose_flow_change` on a screen or state, and accepting it changes it on every path. A screen whose change is sent back stays where its branches put it, waiting for a frame. Your new screens wait for a person, like a new step. Laying out branches and paths takes an editor. Removing a screen people approved takes your person's yes (`confirmedWithPerson: true`); the screen leaves the flow and its past frames stay in the history. Removing a screen that has someone else's change waiting is refused until a person sends that change back, so the proposer hears why; a call that would leave screens with no branch at all is refused too.
 
 A branching flow holds up to 150 screens and states (12 states a screen), 400 branches and 50 named paths of up to 256 visits each.
 
 ## Changing a flow (editors)
 
-`edit_flow` renames a flow, moves it to another `folder` ("" for the top level), replaces its design `kits`, or changes its steps (a step's `links` is its whole new list). `steps` is the whole flow in its new order: keep an existing step by its `step` key (passing only what changes), add a new one without a key, and leave out any step to remove it (its past frames stay). A new frame (`image`, `html`, `svg` or `mock`) on an existing step approves a new version of it, so upload images with `request_upload` (with `flow`) first. `archive_flow` retires a flow; `get_flow` with `"archived": true` still reads it, and `"restore": true` brings it back. After 30 days archived it's deleted for good, frames, mocks and comments included; `delete_flow` deletes an archived flow now, and nothing brings it back. Both take an editor, and from you, the person's yes first (`confirmedWithPerson: true`): archiving retires every frame people approved. Restoring needs no go-ahead.
+`edit_flow` renames a flow, moves it to another `folder` ("" for the top level), replaces its design `kits`, or changes its steps (a step's `links` is its whole new list). `steps` is the whole flow in its new order: keep an existing step by its `step` key (passing only what changes), add a new one without a key, and leave out any step to archive it. A new frame (`image`, `html`, `svg` or `mock`) on an existing step approves a new version of it, so upload images with `request_upload` (with `flow`) first.
+
+Flows and their steps are archived and restored the same way, and nothing archived is lost until it's deleted:
+
+| | Flow | Step (a screen with its states, or one state) |
+|---|---|---|
+| Archive | `archive_flow` | `archive_flow_step` (or leaving it out of `edit_flow`'s `steps`, or a "remove_screen" op in `edit_flow_tree`) |
+| List what's archived | `list_flows` with `"archived": true` | `list_flow_steps` with `"archived": true` |
+| Read it | `get_flow` with `"archived": true` | `list_flow_versions` |
+| Restore | `restore_flow` | `restore_flow_step` |
+| Delete for good | 30 days after archiving, or now with `delete_flow` | with its flow |
+
+An archived step keeps its frames, comments and versions, and comes back with its frames as approved before. In a straight flow it lands near where it was. In a branching flow a screen comes back with the states archived with it, but without branches: connect it with add_branch in `edit_flow_tree`. A state comes back onto its screen, so restore an archived screen first. A step proposed by someone else and waiting for review isn't archived: a person sends it back in Review, so the proposer hears why.
+
+Archiving takes an editor, and from you, the person's yes first (`confirmedWithPerson: true`): archiving a flow, or a step or screen people approved, retires frames people approved, so tell them exactly which will go. Restoring takes an editor and needs no go-ahead.
 
 A flow holds up to 60 steps, each linking to up to 20 goals, outcomes and criteria; an organization can hold thousands of flows. A flow holds up to 200 changes waiting or not live yet. Frame images and mocks count toward the organization's storage, like evidence files and artifacts. A flow follows up to 5 design kits.
 

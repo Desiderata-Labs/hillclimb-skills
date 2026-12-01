@@ -36,7 +36,7 @@ The console files artifacts in two places: **spaces**, the shared top-level fold
 
 Spaces, folders and artifacts each wear an `icon` and `tone` from Hillclimb's set. `list_artifact_icons` searches the icons by name or alias ("finance", "incident", "launch"); tones are gray, blue, teal, green, orange, red, purple and pink. Without one, an artifact's icon comes from its kind and a folder's from its name. Pick icons that say what's inside, and keep one tone per space so it reads as a set.
 
-`asOf` is the day (or the start of the period) the artifact covers, and `periodEnd` the end. Folders list newest `asOf` first, so set it even when you publish late. `list_artifacts` shows a folder's artifacts and subfolders (`visibility: "private"` for your Private), sorts by `asOf`, `updated` or `title`, and pages with `offset`; its `latestUrl` always opens the newest one. `move_artifact` changes the folder, title, date, icon or tone, and `archive_artifact` takes one out of listings.
+`asOf` is the day (or the start of the period) the artifact covers, and `periodEnd` the end. Folders list newest `asOf` first, so set it even when you publish late. `list_artifacts` shows a folder's artifacts and subfolders (`visibility: "private"` for your Private), sorts by `asOf`, `updated` or `title`, and pages with `offset`; its `latestUrl` always opens the newest one. `move_artifact` changes the folder, title, date, icon or tone, `archive_artifact` takes one out of listings, `list_artifacts` with `archived: true` lists archived ones, and `restore_artifact` brings one back.
 
 ## Images and other files
 
