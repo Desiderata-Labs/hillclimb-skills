@@ -6,7 +6,7 @@
 
 The tree says what matters and in what order. A roadmap says what ships together, and when. They're different questions, so a release never moves an outcome or changes its priority: it only points at outcomes, and inside a release they keep their tree order.
 
-- **Release**: a named launch, e.g. "Beta onboarding". It has a promise (who benefits and what becomes possible), non-goals (what it leaves out on purpose), an owner who coordinates it (not who does the work), the teams taking part, and its outcomes. An outcome is in at most one open release. A release has no status: `readiness` is computed from its outcomes (proven, failing, broken, stale, unverified, draft, gone), so it never says more than the evidence does.
+- **Release**: a named launch, e.g. "Beta onboarding". It has a promise (who benefits and what becomes possible), non-goals (what it leaves out on purpose), an owner who coordinates it (not who does the work), the teams taking part, and its outcomes. An outcome is in at most one open release. Whether draft or published, `readiness` is computed from its outcomes (proven, failing, broken, stale, unverified, draft, gone), so it never says more than the evidence does.
 - **Roadmap**: a named line of releases, e.g. "Product H1" or "Enterprise readiness". A tree can have many, and the same release can be on several.
 - **Scenario**: one way a roadmap could go, e.g. "Conservative" or "Hire two more". Each places the same releases in its own order, with optional windows (`start`, `end`). One scenario is the plan of record; until a person promotes one, the roadmap is a draft.
 
@@ -53,6 +53,10 @@ Releases and roadmaps span the whole tree, so reading them takes access to the t
 - `promote_scenario` makes a scenario the plan of record (a person decides). `archive_release` drops a release that isn't happening; `archive_roadmap` archives a roadmap or one of its scenarios.
 
 Limits: a tree holds at most 500 releases and 50 roadmaps, and a roadmap at most 20 scenarios, archived ones included. One `revise_roadmap` call takes up to 50 changes, naming at most 5,000 outcomes in all (a goal counts everything under it).
+
+## Draft releases
+
+An editor can create a release with `draft: true` or mark an open release as draft with `edit_release`. Its scope and readiness stay visible. Outcomes in it are omitted from all next-work lists, including focused teams and tracks. A direct claim is refused until publication. Set `draft: false` with `edit_release` to publish. Eligible outcomes return at their tree priority. Releases default to published. Committing scope and recording a launch are separate actions.
 
 ## Focus: keeping agents inside what was agreed
 

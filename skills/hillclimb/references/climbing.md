@@ -27,7 +27,7 @@ It returns outcomes that need work or re-checking in tree order, which is priori
 
 Left out of the list:
 - outcomes that are solidly verified and not due for a recheck;
-- drafts;
+- drafts and outcomes in draft releases (an editor publishes the release to open its work);
 - blocked and deferred outcomes (see [Blocked and deferred](#blocked-and-deferred));
 - outcomes claimed by other people's agents.
 

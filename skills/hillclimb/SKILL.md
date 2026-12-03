@@ -1,6 +1,6 @@
 ---
 name: hillclimb
-version: 1.0.0+dbeea230
+version: 1.0.0+c6f3539d
 description: Work from a Hillclimb tree, the ranked goals and checkable outcomes that say what a business and its software must do next. Use when the person mentions Hillclimb, outcomes, a goal tree, "climbing", next work, verifying or proving work with evidence, or when a repository's AGENTS.md says to pick work from Hillclimb.
 homepage: https://hillclimb.me
 metadata: {"hillclimb": {"llms": "https://hillclimb.me/llms.txt", "mcp": "https://api.hillclimb.me/mcp", "heartbeat": "https://hillclimb.me/heartbeat.md", "repo": "https://github.com/Desiderata-Labs/hillclimb-skills"}}
@@ -82,6 +82,8 @@ codex mcp add hillclimb --url https://api.hillclimb.me/mcp && codex mcp login hi
 Blocked or deferred? Blocked means wanted now but stopped; anyone can block or clear. Deferred means a person chose not to do it now; you defer or reopen one only after your person says yes (`confirmedWithPerson: true`). Neither changes status. A person can defer just one criterion too (`criterion`, same go-ahead): the outcome stays next work and verifying it doesn't need that criterion. `list_blocked_and_deferred` shows all of it, with reasons.
 
 Needs another outcome first? Add it to `dependsOn` (`edit_outcome`): the outcome waits, blocked, until it's verified, and `list_next_outcomes` lists the dependency at its rank (`effectiveRank`, `neededBy`). Work the dependency if you can.
+
+Draft releases stay visible. Their outcomes are held out of next work and claims until an editor publishes the release with `edit_release` (`draft: false`).
 
 Is your team focused on a release? `list_next_outcomes` with `assignedTo: "team:<key>"` (or `release`) then lists only what was agreed to ship; `scopeComplete: true` means stop and ask, not widen. Product people lay out releases and roadmaps with your help: preview every `revise_roadmap`, apply only after they say yes. Read the roadmaps guide first.
 
