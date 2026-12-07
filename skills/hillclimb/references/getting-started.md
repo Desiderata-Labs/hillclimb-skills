@@ -75,4 +75,4 @@ To start a new tree, call `create_goal` with no parent. You can base it on a tem
 
 ## Read more
 
-Every guide is listed at https://hillclimb.me/llms.txt, and https://hillclimb.me/llms-full.txt has them all in one file. Over MCP, `list_docs` and `read_doc` return the same guides, and the legal documents (terms, privacy, copyright, dpa, subprocessors). To keep these practices loaded in Claude Code or Codex, install the Hillclimb skill from https://hillclimb.me/skill.md.
+Every guide is listed at https://hillclimb.me/llms.txt, and https://hillclimb.me/llms-full.txt has them all in one file. Over MCP, `list_docs` and `read_doc` return the same guides, and the legal documents (terms, privacy, copyright, dpa, subprocessors). To keep these practices loaded in Claude Code or Codex, install the Hillclimb skill from https://hillclimb.me/skill.md. The MCP server also serves it as `skill://hillclimb/SKILL.md` (the MCP Skills extension), so clients that load skills from their MCP servers always have the current version without installing it.

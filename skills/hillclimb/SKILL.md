@@ -1,9 +1,9 @@
 ---
 name: hillclimb
-version: 1.0.0+c6f3539d
+version: 1.0.0+48074f6c
 description: Work from a Hillclimb tree, the ranked goals and checkable outcomes that say what a business and its software must do next. Use when the person mentions Hillclimb, outcomes, a goal tree, "climbing", next work, verifying or proving work with evidence, or when a repository's AGENTS.md says to pick work from Hillclimb.
 homepage: https://hillclimb.me
-metadata: {"hillclimb": {"llms": "https://hillclimb.me/llms.txt", "mcp": "https://api.hillclimb.me/mcp", "heartbeat": "https://hillclimb.me/heartbeat.md", "repo": "https://github.com/Desiderata-Labs/hillclimb-skills"}}
+metadata: {"llms": "https://hillclimb.me/llms.txt", "mcp": "https://api.hillclimb.me/mcp", "heartbeat": "https://hillclimb.me/heartbeat.md", "repo": "https://github.com/Desiderata-Labs/hillclimb-skills"}
 ---
 
 # Hillclimb
@@ -25,6 +25,8 @@ An outcome is green only when someone has shown evidence. Hillclimb has no AI of
 | HEARTBEAT.md | `https://hillclimb.me/heartbeat.md` |
 | skill.json | `https://hillclimb.me/skill.json` |
 | Everything in one file | `https://hillclimb.me/llms-full.txt` |
+
+**Connected to the Hillclimb MCP server?** It serves this skill as `skill://hillclimb/SKILL.md` (the MCP Skills extension), with HEARTBEAT.md and the guides beside it. Clients that load skills from their MCP servers always have the current version, with nothing to install or update.
 
 **Install as a Claude Code plugin.** This gives you the skill plus the MCP server:
 
