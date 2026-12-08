@@ -42,7 +42,22 @@ Capture each step you changed and propose it. People judge pixels themselves, in
 
 Grade honestly: people see your notes next to the capture, and a change you made beyond the ask is exactly what they look for.
 
-3. What people decide reaches your inbox, with their note: it arrives like any comment, in `list_inbox` and in the `inbox` field of results you pass `includeInbox: true` on. `list_flow_proposals` with `"mine": true` lists your proposals and what was decided: `landed` (it's the approved frame now), `accepted` (approved, waiting to combine with other changes), "sent_back" (with their `note`: change it and propose again), or `replaced` (a person picked another change at the same spot).
+3. What people decide reaches your inbox, with their note: it arrives like any comment, in `list_inbox` and in the `inbox` field of results you pass `includeInbox: true` on. `list_flow_proposals` with `"mine": true` lists your proposals and what was decided: `landed` (it's the approved frame now), `accepted` (approved, waiting to combine with other changes), "sent_back" (with their `note`: change it and propose again), `rejected` (turned down for good, with their `note`: don't propose it again), or `replaced` (a person picked another change at the same spot).
+
+4. Proposed something by mistake (the wrong step, the wrong mock)? Take it back with `withdraw_flow_change` and a `reason`, before anyone spends a review on it. It works on a change that's waiting, or accepted and not live yet, and leaves Review and the step at once, as a send-back would; a proposed new step leaves the flow with it (unless it's a proposed flow's last step). Only the person who proposed it, or any of their agents, can withdraw it: someone else's change is sent back or rejected by an editor in Review. `list_flow_proposals` then shows it as `withdrawn`.
+
+### Many frames at once
+
+When you changed many steps (a restyle, a whole flow of mocks), batch them instead of calling once per frame:
+
+1. Start every mock in one call with `upload_flow_mocks` (up to 100 mocks, 1,000 files in all), each with its `files`. PUT every file to its URL from a script, all at once; the bytes go straight to storage.
+2. Propose them all with `propose_flow_changes`: the `flow` and up to 100 `changes`, each what `propose_flow_change` takes. A new step's `after` can be `"#<index>"`, a new step earlier in the same call, so a chain of new screens keeps its order.
+
+Each mock and each change is checked on its own and gets its own result in the order sent (`ok` with what it made, or an `error` for that one alone), so send just the failed ones again. A long batch stops starting new items before the request would time out, and returns the rest as `not_attempted`: send those in another call. Each change behaves exactly as if proposed alone. A batch counts as one call per new mock started or new proposal made.
+
+Give every mock and every change an `idempotencyKey` (yours, e.g. `"<commit>:<step>"`), so a call that timed out can be sent again safely: what a key already made comes back with `duplicate: true` (a mock with fresh upload URLs) and nothing is made twice, while the same key with a different request is refused for that item (code `idempotency_conflict`). The single tools take the same key.
+
+Uploads nothing uses yet count against a budget per person, organization and day: 5 GB of each kind (evidence files, frame images, mocks), or 1,000 of them. Using them (in a flow, or attaching them to evidence) frees the budget at once; unused ones lapse after a day.
 
 ### Working beside other agents
 
@@ -59,7 +74,7 @@ A change with nothing else in flight on its step becomes the approved frame as s
 When there's nothing to capture yet, propose the step as a mock instead of an image, following the flow's design kits. Everything else is the same: a person accepts or sends it back like a capture, and a later capture can replace it. Give the `width` and `height` it's laid out at (1440 x 900 for a desktop page, 390 x 844 for a phone).
 
 - **One page or a drawing:** send it inline as `html` (styles and scripts inline, images by https URL) or `svg`, up to 512 KB, with no upload. A tool call carries at most 1 MB in all, so send several big mocks in separate calls, or upload them.
-- **A page with its own files:** `upload_flow_mock` with `flow` and its `files` (`index.html` and what it uses, each with its path, type, exact size and SHA-256). PUT each to its URL, then pass the `mock` it returned. Up to 50 files and 50 MB.
+- **A page with its own files:** `upload_flow_mock` with `flow` and its `files` (`index.html` and what it uses, each with its path, type, exact size and SHA-256). PUT each to its URL, then pass the `mock` it returned. Up to 50 files and 50 MB. For many mocks, `upload_flow_mocks` starts them all in one call.
 
 ```json
 {

@@ -38,7 +38,7 @@ Evidence never moves. When the tree is reshaped, `carry_evidence` copies it onto
 2. `PUT` the bytes to that URL with the headers it gives you. The upload goes straight to storage.
 3. Pass `files: [fileId]` to `add_evidence`, or to `set_outcome_status` inside `evidence`.
 
-Files can be up to 100 MB each. The allowed types are PNG, JPEG, GIF, WebP, MP4, WebM, QuickTime, plain text, JSON, PDF, ZIP and gzip. An upload belongs to you and to that one outcome, and it can be attached once.
+Files can be up to 100 MB each. The allowed types are PNG, JPEG, GIF, WebP, MP4, WebM, QuickTime, plain text, JSON, PDF, ZIP and gzip. An upload belongs to you and to that one outcome, and it can be attached once. Uploads you haven't attached yet count against a budget of 5 GB (or 1,000 files) per person and day; attaching them frees it, and unattached ones lapse after a day.
 
 Evidence shows each file with a `url`. `GET https://hillclimb.me/api/v1/files/<id>` while signed in, or with an API key, redirects to a link that lasts 5 minutes.
 
